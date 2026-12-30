@@ -335,23 +335,60 @@ html{scroll-padding-top:82px}
 @media(max-width:480px){.contact-layout .location-map{height:225px}}
 @media(prefers-reduced-motion:reduce){.contact-layout .location-map iframe{scroll-behavior:auto}}
 
-/* Performance pass: keep the editorial feel while reducing expensive paint work */
+/* Balanced performance + restored cinematic hero entrance */
 .site-loader{animation:loaderExit .35s ease .55s forwards!important}
-.hero .hero-img{animation:heroFastIn .8s cubic-bezier(.2,.7,.2,1) .15s both!important;filter:brightness(.78) saturate(.86)!important;will-change:auto!important}
-.hero .hero-shade{animation:heroShadeFast .45s ease .1s both!important}
-.hero .hero-copy>.eyebrow{animation:heroTextFast .5s ease .18s both!important}
-.hero .hero-copy h1{animation:heroTextFast .58s cubic-bezier(.2,.7,.2,1) .25s both!important;filter:none!important}
-.hero .hero-copy .hero-bottom{animation:heroTextFast .55s ease .38s both!important;filter:none!important}
-@keyframes heroFastIn{from{opacity:.82;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
-@keyframes heroShadeFast{from{opacity:.7}to{opacity:1}}
-@keyframes heroTextFast{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hero{perspective:1200px;perspective-origin:50% 45%;isolation:isolate}
+.hero .hero-img{
+  animation:heroCinematicImage 1.55s cubic-bezier(.16,1,.3,1) .72s both!important;
+  transform-origin:50% 48%;
+  backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+.hero .hero-shade{animation:heroCinematicShade .8s ease .72s both!important}
+.hero .hero-copy>.eyebrow{animation:heroCinematicLabel .8s cubic-bezier(.2,.75,.25,1) .86s both!important}
+.hero .hero-copy h1{
+  animation:heroCinematicTitle 1.05s cubic-bezier(.16,1,.3,1) .98s both!important;
+  transform-origin:left center;
+  backface-visibility:hidden;
+}
+.hero .hero-copy .hero-bottom{animation:heroCinematicDetails .9s cubic-bezier(.2,.75,.25,1) 1.2s both!important}
+@keyframes heroCinematicImage{
+  0%{opacity:.55;transform:perspective(1200px) translate3d(0,0,-125px) scale(1.2);filter:brightness(.48) saturate(.7)}
+  65%{opacity:1;filter:brightness(.68) saturate(.82)}
+  100%{opacity:1;transform:perspective(1200px) translate3d(0,0,0) scale(1);filter:brightness(.78) saturate(.86)}
+}
+@keyframes heroCinematicShade{from{opacity:.55}to{opacity:1}}
+@keyframes heroCinematicLabel{
+  from{opacity:0;transform:translate3d(-48px,0,24px)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes heroCinematicTitle{
+  from{opacity:0;transform:translate3d(-72px,16px,55px) rotateY(6deg);filter:blur(3px)}
+  to{opacity:1;transform:translate3d(0,0,0) rotateY(0);filter:blur(0)}
+}
+@keyframes heroCinematicDetails{
+  from{opacity:0;transform:translate3d(48px,16px,24px)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+/* Keep scroll reveals light: transform/opacity only, no clipping masks. */
 .motion-ready{will-change:auto!important;transition-duration:.42s!important}
-.image-reveal,.image-reveal.from-right{clip-path:none!important;will-change:auto!important;transition:opacity .45s ease,transform .5s ease!important}
+.image-reveal,.image-reveal.from-right{
+  clip-path:none!important;will-change:auto!important;
+  transition:opacity .45s ease,transform .5s ease!important;
+}
 .image-reveal{transform:translate3d(0,12px,0) scale(1)!important}
 .image-reveal.visible{transform:none!important}
 .service-list a.service-item-reveal{will-change:auto!important;transition-duration:.38s!important}
 .portfolio-grid .project-card .project-meta{transition-duration:.35s!important}
+@media(max-width:850px){
+  .hero .hero-img{animation-duration:1.4s!important;animation-delay:.68s!important}
+  .hero .hero-copy h1{animation-delay:.9s!important}
+  .hero .hero-copy .hero-bottom{animation-delay:1.1s!important}
+}
 @media(prefers-reduced-motion:reduce){
- .site-loader{display:none!important}
- .hero .hero-img,.hero .hero-shade,.hero .hero-copy>.eyebrow,.hero .hero-copy h1,.hero .hero-copy .hero-bottom{animation:none!important;opacity:1!important;transform:none!important}
+  .site-loader{display:none!important}
+  .hero .hero-img,.hero .hero-shade,.hero .hero-copy>.eyebrow,.hero .hero-copy h1,.hero .hero-copy .hero-bottom{
+    animation:none!important;opacity:1!important;transform:none!important;filter:none!important
+  }
+  .motion-ready,.image-reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
