@@ -326,9 +326,11 @@ html{scroll-padding-top:82px}
 }
 
 
-/* Remote demo location map — Geographic North Pole */
-.contact-layout .location-map{position:relative;width:100%;height:clamp(190px,22vw,260px);margin-top:16px;overflow:hidden;background:#e5e5df;border:1px solid #c8c7bf}
-.contact-layout .location-map iframe{display:block;width:100%;height:100%;border:0;filter:none}
+/* Dehradun forest viewpoint map — responsive, with provider attribution retained */
+.contact-layout .location-map{position:relative;width:100%;height:clamp(220px,27vw,320px);margin-top:16px;overflow:hidden;background:#e5e5df;border:1px solid #c8c7bf;border-radius:2px;isolation:isolate}
+.contact-layout .location-map iframe{display:block;width:100%;height:100%;min-height:220px;border:0;filter:none}
 .contact-layout .map-directions{display:inline-block;margin-top:12px;font-size:10px;font-weight:600;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 .contact-layout .map-directions:focus-visible{outline:2px solid #171816;outline-offset:4px}
-@media(max-width:480px){.contact-layout .location-map{height:205px}}
+@media(max-width:850px){.contact-layout .location-map{height:260px}}
+@media(max-width:480px){.contact-layout .location-map{height:225px}}
+@media(prefers-reduced-motion:reduce){.contact-layout .location-map iframe{scroll-behavior:auto}}
