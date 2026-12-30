@@ -70,3 +70,51 @@ html{scroll-padding-top:82px}
  .site-loader{display:none!important}
  .motion-ready,.image-reveal{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
 }
+
+
+/* Immersive first-screen entrance: move through the image, then reveal the copy */
+.hero{perspective:1200px;isolation:isolate}
+.hero-img{
+  transform:translateZ(-180px) scale(1.32);
+  transform-origin:50% 52%;
+  animation:heroDepthPush 2.15s cubic-bezier(.16,1,.3,1) .12s both;
+  will-change:transform,filter;
+  filter:brightness(.78) saturate(.86);
+}
+.hero-shade{opacity:0;animation:heroShadeIn 1.15s ease .65s forwards}
+.hero-copy{transform-style:preserve-3d}
+.hero-copy>.eyebrow{display:block!important;opacity:0;animation:heroSideIn .85s cubic-bezier(.2,.8,.2,1) .48s forwards}
+.hero h1{
+  opacity:0;
+  animation:heroTitleIn 1.05s cubic-bezier(.16,1,.3,1) .62s forwards!important;
+}
+.hero-bottom{
+  opacity:0;
+  animation:heroBottomIn .95s cubic-bezier(.16,1,.3,1) 1s forwards!important;
+}
+@keyframes heroDepthPush{
+  0%{opacity:.35;transform:translate3d(0,0,-220px) scale(1.38);filter:brightness(.42) saturate(.65); }
+  65%{opacity:1;filter:brightness(.72) saturate(.82)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:brightness(.78) saturate(.86)}
+}
+@keyframes heroShadeIn{to{opacity:1}}
+@keyframes heroSideIn{
+  from{opacity:0;transform:translate3d(-70px,0,45px)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes heroTitleIn{
+  from{opacity:0;transform:translate3d(-105px,18px,90px) rotateY(9deg);filter:blur(7px)}
+  to{opacity:1;transform:translate3d(0,0,0) rotateY(0);filter:blur(0)}
+}
+@keyframes heroBottomIn{
+  from{opacity:0;transform:translate3d(90px,20px,55px);filter:blur(5px)}
+  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@media(max-width:850px){
+ .hero-img{transform:translateZ(-120px) scale(1.25);animation-duration:1.9s}
+ .hero h1{animation-delay:.52s!important}
+ .hero-bottom{animation-delay:.85s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-img,.hero-shade,.hero-copy>.eyebrow,.hero h1,.hero-bottom{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
