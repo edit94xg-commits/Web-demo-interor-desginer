@@ -334,3 +334,24 @@ html{scroll-padding-top:82px}
 @media(max-width:850px){.contact-layout .location-map{height:260px}}
 @media(max-width:480px){.contact-layout .location-map{height:225px}}
 @media(prefers-reduced-motion:reduce){.contact-layout .location-map iframe{scroll-behavior:auto}}
+
+/* Performance pass: keep the editorial feel while reducing expensive paint work */
+.site-loader{animation:loaderExit .35s ease .55s forwards!important}
+.hero .hero-img{animation:heroFastIn .8s cubic-bezier(.2,.7,.2,1) .15s both!important;filter:brightness(.78) saturate(.86)!important;will-change:auto!important}
+.hero .hero-shade{animation:heroShadeFast .45s ease .1s both!important}
+.hero .hero-copy>.eyebrow{animation:heroTextFast .5s ease .18s both!important}
+.hero .hero-copy h1{animation:heroTextFast .58s cubic-bezier(.2,.7,.2,1) .25s both!important;filter:none!important}
+.hero .hero-copy .hero-bottom{animation:heroTextFast .55s ease .38s both!important;filter:none!important}
+@keyframes heroFastIn{from{opacity:.82;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes heroShadeFast{from{opacity:.7}to{opacity:1}}
+@keyframes heroTextFast{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.motion-ready{will-change:auto!important;transition-duration:.42s!important}
+.image-reveal,.image-reveal.from-right{clip-path:none!important;will-change:auto!important;transition:opacity .45s ease,transform .5s ease!important}
+.image-reveal{transform:translate3d(0,12px,0) scale(1)!important}
+.image-reveal.visible{transform:none!important}
+.service-list a.service-item-reveal{will-change:auto!important;transition-duration:.38s!important}
+.portfolio-grid .project-card .project-meta{transition-duration:.35s!important}
+@media(prefers-reduced-motion:reduce){
+ .site-loader{display:none!important}
+ .hero .hero-img,.hero .hero-shade,.hero .hero-copy>.eyebrow,.hero .hero-copy h1,.hero .hero-copy .hero-bottom{animation:none!important;opacity:1!important;transform:none!important}
+}
