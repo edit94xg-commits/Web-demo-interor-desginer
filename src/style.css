@@ -118,3 +118,52 @@ html{scroll-padding-top:82px}
 @media(prefers-reduced-motion:reduce){
  .hero-img,.hero-shade,.hero-copy>.eyebrow,.hero h1,.hero-bottom{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 }
+
+
+/* FIX: start the studio hero motion AFTER the branded loader has cleared */
+.hero .hero-img{
+  animation:studioImagePortal 1.85s cubic-bezier(.16,1,.3,1) 1.82s both!important;
+  transform-origin:50% 50%;
+  will-change:transform,opacity,filter;
+}
+.hero .hero-shade{
+  animation:studioShadeReveal 1.1s ease 1.9s both!important;
+}
+.hero .hero-copy>.eyebrow{
+  display:block!important;
+  animation:studioTextFromLeft .9s cubic-bezier(.16,1,.3,1) 2.05s both!important;
+}
+.hero .hero-copy h1{
+  animation:studioHeadingFromLeft 1.1s cubic-bezier(.16,1,.3,1) 2.18s both!important;
+}
+.hero .hero-copy .hero-bottom{
+  animation:studioDetailsFromRight 1s cubic-bezier(.16,1,.3,1) 2.48s both!important;
+}
+@keyframes studioImagePortal{
+  0%{opacity:.25;transform:perspective(1000px) translateZ(-260px) scale(1.52);filter:brightness(.32) saturate(.55)}
+  55%{opacity:1;filter:brightness(.65) saturate(.78)}
+  100%{opacity:1;transform:perspective(1000px) translateZ(0) scale(1);filter:brightness(.78) saturate(.86)}
+}
+@keyframes studioShadeReveal{from{opacity:0}to{opacity:1}}
+@keyframes studioTextFromLeft{
+  from{opacity:0;transform:translate3d(-90px,0,65px);filter:blur(6px)}
+  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes studioHeadingFromLeft{
+  from{opacity:0;transform:translate3d(-125px,24px,100px) rotateY(10deg);filter:blur(9px)}
+  to{opacity:1;transform:translate3d(0,0,0) rotateY(0);filter:blur(0)}
+}
+@keyframes studioDetailsFromRight{
+  from{opacity:0;transform:translate3d(110px,18px,70px);filter:blur(6px)}
+  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@media(max-width:850px){
+ .hero .hero-img{animation-delay:1.82s!important;animation-duration:1.65s!important}
+ .hero .hero-copy h1{animation-delay:2.05s!important}
+ .hero .hero-copy .hero-bottom{animation-delay:2.3s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .hero-img,.hero .hero-shade,.hero .hero-copy>.eyebrow,.hero .hero-copy h1,.hero .hero-copy .hero-bottom{
+  animation:none!important;opacity:1!important;transform:none!important;filter:none!important
+ }
+}
